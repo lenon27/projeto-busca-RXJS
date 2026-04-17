@@ -1,0 +1,41 @@
+<section class="search-container">
+  <h1>Busca de usuários com RxJS</h1>
+  <p class="subtitle">
+    Exemplo com standalone component, operadores RxJS, loading, erro e testes.
+  </p>
+
+  <div class="search-box">
+    <input
+      type="text"
+      [formControl]="searchControl"
+      placeholder="Busque por nome, email, cidade ou empresa"
+    />
+
+    <button type="button" (click)="clearSearch()">Limpar</button>
+  </div>
+
+  @if (loading()) {
+    <p class="status">Carregando...</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  <p class="total">Total encontrados: {{ totalUsers() }}</p>
+
+  @if (!loading() && users().length > 0) {
+    <ul class="user-list">
+      @for (user of users(); track user.id) {
+        <li class="user-card">
+          <h3>{{ user.name }}</h3>
+          <p><strong>Email:</strong> {{ user.email }}</p>
+          <p><strong>Cidade:</strong> {{ user.city }}</p>
+          <p><strong>Empresa:</strong> {{ user.company }}</p>
+        </li>
+      }
+    </ul>
+  } @else if (!loading() && users().length === 0 && !errorMessage()) {
+    <p class="status">Nenhum usuário encontrado.</p>
+  }
+</section>
